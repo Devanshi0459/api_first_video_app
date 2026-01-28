@@ -1,0 +1,89 @@
+# API First Video App
+
+## Overview
+This project is an API-first video application where the mobile app acts as a thin client 
+and all business logic resides in the backend. The frontend never directly accesses YouTube URLs; 
+all video access is abstracted through backend APIs.
+
+The system is built using:
+- React Native (Mobile App)
+- Flask (Backend API)
+- MongoDB Atlas (Database)
+
+## System Architecture
+React Native App → Flask API → MongoDB  
+                             ↓  
+                        YouTube (hidden via backend)
+
+## Features
+- User Signup & Login (JWT Authentication)
+- Password hashing using Bcrypt
+- MongoDB Atlas integration
+- Protected dashboard API
+- Environment variable based configuration
+- YouTube source hidden behind backend abstraction
+
+## Tech Stack
+- Python
+- Flask
+- MongoDB Atlas
+- Flask-PyMongo
+- Flask-Bcrypt
+- JWT
+
+## Project Structure
+
+api_first_video_app/
+├── backend/
+│   ├── app.py
+│   ├── config.py
+│   ├── venv/
+│   └── .env
+├── requirements.txt
+└── README.md
+
+## Setup Instructions
+
+1. Clone the repository
+2. Create virtual environment
+3. Install dependencies
+4. Add `.env` file with:
+   - MONGO_URI
+   - SECRET_KEY
+5. Run Flask app
+
+## Environment Variables
+
+Create a `.env` file inside the `backend` folder and add:
+
+SECRET_KEY=your_secret_key  
+JWT_SECRET_KEY=your_jwt_secret_key  
+MONGO_URI=your_mongodb_connection_string
+
+## API Endpoints
+
+### Auth
+- POST `/auth/signup` – User registration
+- POST `/auth/login` – User login
+
+### Dashboard
+- GET `/dashboard` – Get list of videos (JWT protected)
+
+How to Run Project (Local)
+
+## Run Locally
+
+1. Open terminal inside `backend` folder  
+2. Create virtual environment  
+3. Activate venv  
+4. Install dependencies  
+5. Run server  
+
+## python app.py
+
+Server will run at:  
+`http://127.0.0.1:5000`
+
+
+## Author
+Devanshi Patel
